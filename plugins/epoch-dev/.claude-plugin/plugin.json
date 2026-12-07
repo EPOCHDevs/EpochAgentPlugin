@@ -1,9 +1,13 @@
 {
   "name": "epoch-dev",
-  "version": "0.1.0",
+  "version": "0.1.1",
+  "displayName": "Epoch DEV",
   "description": "Research markets and work with saved Epoch studies in DEV.",
   "author": {
     "name": "Epoch"
   },
-  "homepage": "https://epoch.trade"
+  "homepage": "https://epoch.trade",
+  "privacyPolicyUrl": "https://www.epoch.trade/privacy-policy",
+  "termsOfServiceUrl": "https://www.epoch.trade/terms-conditions",
+  "icon": "./assets/epoch-icon.png"
 }

@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "epoch-dev",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Research markets and work with saved Epoch studies in DEV.",
   "author": {
     "name": "Epoch",
@@ -16,6 +16,10 @@
         "longDescription": "Ask a market question, open a saved answer, or run an existing study for new dates. Connect with your Epoch DEV account.",
         "developerName": "Epoch",
         "category": "Productivity",
+        "privacyPolicyURL": "https://www.epoch.trade/privacy-policy",
+        "termsOfServiceURL": "https://www.epoch.trade/terms-conditions",
+        "logo": "./assets/epoch-icon.png",
+        "composerIcon": "./assets/epoch-icon.png",
         "defaultPrompt": [
           "Read this saved Epoch answer and summarize the result.",
           "Compare SPY and QQQ monthly returns over 2024.",

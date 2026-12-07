@@ -26,4 +26,10 @@ Run scenario MC21 in both clients using a fresh connection. Check the installed 
 
 Version 0.1.0 installed from the private marketplace in clean Codex 0.170.0 and Claude Code 2.1.332 profiles. Both started OAuth and reached the existing DEV Portal consent route. Approval and post-sign-in tool discovery are the remaining MC21 checks.
 
-The marketplace packages currently target the hosted DEV deployment. The stable public endpoint is tracked in [ENG-2521](https://linear.app/epoch-inc/issue/ENG-2521).
+The marketplace packages target the hosted DEV deployment. Both use the same Epoch mark from the Client Portal.
+
+## Public distribution
+
+Publish the customer listing as **Epoch** in the [ChatGPT and Codex Plugins Directory](https://developers.openai.com/plugins/deploy/submission) and [Anthropic’s directory](https://code.claude.com/docs/en/plugins/publish#submit-to-anthropics-directory).
+The listings need a working public HTTPS MCP endpoint, Epoch Portal sign-in and review in both directories. The public API route is tracked in [ENG-2521](https://linear.app/epoch-inc/issue/ENG-2521).
+Link the approved listings from the [Epoch MCP product page](https://www.epoch.trade/products/agents). The Anthropic submission also requires a distribution license.
