@@ -2,13 +2,12 @@
   "name": "epoch",
   "version": "0.1.1",
   "displayName": "Epoch",
-  "description": "Research markets and work with saved Epoch studies.",
+  "description": "Quantitative market research with results you can trace and rerun.",
   "author": {
     "name": "Epoch"
   },
   "homepage": "https://www.epoch.trade/products/agents",
   "privacyPolicyUrl": "https://www.epoch.trade/privacy-policy",
   "termsOfServiceUrl": "https://www.epoch.trade/terms-conditions",
-  "icon": "./assets/epoch-icon.png",
   "repository": "https://github.com/EPOCHDevs/EpochAgentPlugin"
 }
