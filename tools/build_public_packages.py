@@ -10,7 +10,8 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "plugins" / "epoch-dev"
-MCP_URL = "https://api.epoch.trade/v1/mcp"
+PRODUCTION_API_ORIGIN = "https://api.epoch.trade"
+MCP_URL = f"{PRODUCTION_API_ORIGIN}/v1/mcp"
 HOMEPAGE = "https://www.epoch.trade/products/agents"
 DESCRIPTION = "Quantitative market research with results you can trace and rerun."
 INTRO = (
@@ -38,7 +39,12 @@ def build_package(output: Path, manifest_path: str, mcp_path: str) -> None:
     if mcp_path == "mcp.json":
         # OpenAI's upload format extends the portable MCP manifest with OAuth settings.
         mcp["mcpServers"]["epoch"]["extensions"] = {"com.openai": {"auth": {
-            "type": "oauth", "client": {"mode": "dcr"}, "baseScopes": ["read", "research", "execute"],
+            "type": "oauth",
+            "authorizationUrl": f"{PRODUCTION_API_ORIGIN}/oauth/authorize",
+            "tokenUrl": f"{PRODUCTION_API_ORIGIN}/oauth/token",
+            "registrationUrl": f"{PRODUCTION_API_ORIGIN}/oauth/register",
+            "client": {"mode": "dcr"},
+            "baseScopes": ["read", "research", "execute"],
         }}}
     for path, document in ((manifest_path, manifest), (mcp_path, mcp)):
         target = output / path
