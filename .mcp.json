@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "epoch": {
+      "type": "http",
+      "url": "https://api.epoch.trade/v1/mcp"
+    }
+  }
+}
