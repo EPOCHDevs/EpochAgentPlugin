@@ -33,3 +33,20 @@ The marketplace packages target the hosted DEV deployment. Both use the same Epo
 Publish the customer listing as **Epoch** in the [ChatGPT and Codex Plugins Directory](https://developers.openai.com/plugins/deploy/submission) and [Anthropic’s directory](https://code.claude.com/docs/en/plugins/publish#submit-to-anthropics-directory).
 The listings need a working public HTTPS MCP endpoint, Epoch Portal sign-in and review in both directories. The public API route is tracked in [ENG-2521](https://linear.app/epoch-inc/issue/ENG-2521).
 Link the approved listings from the [Epoch MCP product page](https://www.epoch.trade/products/agents). The Anthropic submission also requires a distribution license.
+
+Build the listing candidates from the shared Epoch icon and research skill.
+
+```bash
+python3 tools/build_public_packages.py /tmp/epoch-public-packages
+claude plugin validate --strict /tmp/epoch-public-packages/claude
+```
+
+OpenAI uses `epoch-codex.zip`. For Anthropic, stage the contents of `claude/`
+in the plugin directory of the connected GitHub repository and include the
+approved license. Anthropic can review a private repository with permission
+and requires a public repository to publish. The listing reaches Claude Code
+through account sync after installation from Claude’s directory.
+
+Both packages use `https://api.epoch.trade/v1/mcp`.
+Before submitting, verify that both clients can connect through the production
+Portal, discover Epoch’s tools, and open a saved result.
