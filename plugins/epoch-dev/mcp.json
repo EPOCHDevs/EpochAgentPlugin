@@ -3,17 +3,7 @@
   "mcpServers": {
     "epoch": {
       "type": "streamable-http",
-      "url": "https://epoch-ai-dev-3eb842aa6b765f0fa4f972612038d4c8.aws.us.langgraph.app/v1/mcp",
-      "extensions": {
-        "com.openai": {
-          "auth": {
-            "type": "oauth",
-            "client": {
-              "mode": "dcr"
-            }
-          }
-        }
-      }
+      "url": "https://epoch-ai-dev-3eb842aa6b765f0fa4f972612038d4c8.aws.us.langgraph.app/v1/mcp"
     }
   }
 }
