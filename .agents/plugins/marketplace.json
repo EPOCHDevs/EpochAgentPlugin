@@ -1,0 +1,20 @@
+{
+  "name": "epoch-dev-plugins",
+  "interface": {
+    "displayName": "Epoch DEV Plugins"
+  },
+  "plugins": [
+    {
+      "name": "epoch-dev",
+      "source": {
+        "source": "local",
+        "path": "./plugins/epoch-dev"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

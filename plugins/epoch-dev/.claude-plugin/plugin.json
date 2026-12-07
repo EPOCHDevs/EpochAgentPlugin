@@ -1,0 +1,9 @@
+{
+  "name": "epoch-dev",
+  "version": "0.1.0",
+  "description": "Research markets and work with saved Epoch studies in DEV.",
+  "author": {
+    "name": "Epoch"
+  },
+  "homepage": "https://epoch.trade"
+}

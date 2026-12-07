@@ -1,0 +1,27 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "epoch-dev",
+  "version": "0.1.0",
+  "description": "Research markets and work with saved Epoch studies in DEV.",
+  "author": {
+    "name": "Epoch",
+    "url": "https://epoch.trade"
+  },
+  "homepage": "https://epoch.trade",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Epoch DEV",
+        "shortDescription": "Research markets and reuse saved studies",
+        "longDescription": "Ask a market question, open a saved answer, or run an existing study for new dates. Connect with your Epoch DEV account.",
+        "developerName": "Epoch",
+        "category": "Productivity",
+        "defaultPrompt": [
+          "Read this saved Epoch answer and summarize the result.",
+          "Compare SPY and QQQ monthly returns over 2024.",
+          "Run my saved Epoch study for a new date range."
+        ]
+      }
+    }
+  }
+}

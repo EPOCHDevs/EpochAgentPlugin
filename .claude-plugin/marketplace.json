@@ -1,0 +1,14 @@
+{
+  "name": "epoch-dev-plugins",
+  "description": "Epoch plugins for testing DEV marketplace installation.",
+  "owner": {
+    "name": "Epoch"
+  },
+  "plugins": [
+    {
+      "name": "epoch-dev",
+      "source": "./plugins/epoch-dev",
+      "description": "Research markets and work with saved Epoch studies in DEV."
+    }
+  ]
+}
