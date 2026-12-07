@@ -12,12 +12,14 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "plugins" / "epoch-dev"
 MCP_URL = "https://api.epoch.trade/v1/mcp"
 HOMEPAGE = "https://www.epoch.trade/products/agents"
-DESCRIPTION = "Research markets and work with saved Epoch studies."
+DESCRIPTION = "Quantitative market research with results you can trace and rerun."
 INTRO = (
-    "Ask a market question, open a saved answer, or run an existing study for "
-    "new dates. Sign in with your Epoch account."
+    "Ask a market question in plain English. Epoch builds the study and computes "
+    "the results from market data. Open saved answers, inspect result tables, or "
+    "rerun a study for a different period. Sign in with your Epoch account."
 )
-ASSETS = ("assets/epoch-icon.png", "skills/epoch-research/SKILL.md")
+ICON = "assets/epoch-icon.png"
+SKILL = "skills/epoch-research/SKILL.md"
 
 
 def build_package(output: Path, manifest_path: str, mcp_path: str) -> None:
@@ -25,10 +27,11 @@ def build_package(output: Path, manifest_path: str, mcp_path: str) -> None:
     manifest.update(name="epoch", description=DESCRIPTION, homepage=HOMEPAGE)
     if manifest_path == "plugin.json":
         interface = manifest["extensions"]["com.openai"]["interface"]
-        interface.update(displayName="Epoch", longDescription=INTRO)
+        interface.update(displayName="Epoch", shortDescription=DESCRIPTION, longDescription=INTRO)
     else:
         manifest["displayName"] = "Epoch"
         manifest["repository"] = "https://github.com/EPOCHDevs/EpochAgentPlugin"
+        manifest.pop("icon", None)
 
     mcp = json.loads((SOURCE / mcp_path).read_text(encoding="utf-8"))
     mcp["mcpServers"]["epoch"]["url"] = MCP_URL
@@ -42,10 +45,11 @@ def build_package(output: Path, manifest_path: str, mcp_path: str) -> None:
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(json.dumps(document, indent=2) + "\n", encoding="utf-8")
 
-    for path in ASSETS:
-        target = output / path
+    icon_path = ICON if manifest_path == "plugin.json" else ".claude-plugin/icon.png"
+    for source, destination in ((ICON, icon_path), (SKILL, SKILL)):
+        target = output / destination
         target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(SOURCE / path, target)
+        shutil.copyfile(SOURCE / source, target)
     shutil.copyfile(ROOT / "distribution" / "LICENSE", output / "LICENSE")
 
 
@@ -58,7 +62,7 @@ def main() -> None:
     codex = output / "codex"
     build_package(codex, "plugin.json", "mcp.json")
     with ZipFile(output / "epoch-codex.zip", "x") as archive:
-        for path in ("plugin.json", "mcp.json", "LICENSE", *ASSETS):
+        for path in ("plugin.json", "mcp.json", "LICENSE", ICON, SKILL):
             archive.writestr(ZipInfo(path), (codex / path).read_bytes(), ZIP_DEFLATED)
 
     claude = output / "claude"
