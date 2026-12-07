@@ -41,9 +41,12 @@ python3 tools/build_public_packages.py /tmp/epoch-public-packages
 claude plugin validate --strict /tmp/epoch-public-packages/claude
 ```
 
-OpenAI uses `epoch-codex.zip`. For Anthropic, stage the contents of `claude/`
-in the plugin directory of the connected GitHub repository and include the
-approved license. Anthropic can review a private repository with permission
+OpenAI uses `epoch-codex.zip`. The MCP manifest in that archive declares Epoch
+OAuth with dynamic client registration as supported by the submission portal.
+For Anthropic, stage the contents of `claude/` in the plugin directory of the
+connected GitHub repository. Submit the hosted MCP server separately as a
+connector. The packages include MIT terms for distributable plugin files and
+reserve Epoch's branding. Anthropic can review a private repository with permission
 and requires a public repository to publish. The listing reaches Claude Code
 through account sync after installation from Claude’s directory.
 

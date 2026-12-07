@@ -8,7 +8,8 @@ from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 
-SOURCE = Path(__file__).resolve().parents[1] / "plugins" / "epoch-dev"
+ROOT = Path(__file__).resolve().parents[1]
+SOURCE = ROOT / "plugins" / "epoch-dev"
 MCP_URL = "https://api.epoch.trade/v1/mcp"
 HOMEPAGE = "https://www.epoch.trade/products/agents"
 DESCRIPTION = "Research markets and work with saved Epoch studies."
@@ -31,6 +32,11 @@ def build_package(output: Path, manifest_path: str, mcp_path: str) -> None:
 
     mcp = json.loads((SOURCE / mcp_path).read_text(encoding="utf-8"))
     mcp["mcpServers"]["epoch"]["url"] = MCP_URL
+    if mcp_path == "mcp.json":
+        # OpenAI's upload format extends the portable MCP manifest with OAuth settings.
+        mcp["mcpServers"]["epoch"]["extensions"] = {"com.openai": {"auth": {
+            "type": "oauth", "client": {"mode": "dcr"}, "baseScopes": ["read", "research", "execute"],
+        }}}
     for path, document in ((manifest_path, manifest), (mcp_path, mcp)):
         target = output / path
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -40,6 +46,7 @@ def build_package(output: Path, manifest_path: str, mcp_path: str) -> None:
         target = output / path
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(SOURCE / path, target)
+    shutil.copyfile(ROOT / "distribution" / "LICENSE", output / "LICENSE")
 
 
 def main() -> None:
@@ -51,7 +58,7 @@ def main() -> None:
     codex = output / "codex"
     build_package(codex, "plugin.json", "mcp.json")
     with ZipFile(output / "epoch-codex.zip", "x") as archive:
-        for path in ("plugin.json", "mcp.json", *ASSETS):
+        for path in ("plugin.json", "mcp.json", "LICENSE", *ASSETS):
             archive.writestr(ZipInfo(path), (codex / path).read_bytes(), ZIP_DEFLATED)
 
     claude = output / "claude"
