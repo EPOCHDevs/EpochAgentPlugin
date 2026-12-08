@@ -44,7 +44,7 @@ def build_package(output: Path, manifest_path: str, mcp_path: str) -> None:
             "tokenUrl": f"{PRODUCTION_API_ORIGIN}/oauth/token",
             "registrationUrl": f"{PRODUCTION_API_ORIGIN}/oauth/register",
             "client": {"mode": "dcr"},
-            "baseScopes": ["read", "research", "execute"],
+            "baseScopes": ["read", "research", "execute", "files:write", "space:write"],
         }}}
     for path, document in ((manifest_path, manifest), (mcp_path, mcp)):
         target = output / path
