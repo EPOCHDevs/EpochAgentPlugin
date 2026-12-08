@@ -1,12 +1,21 @@
 {
   "name": "epoch",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "displayName": "Epoch",
-  "description": "Quantitative market research with results you can trace and rerun.",
+  "description": "Research markets, find financial data, and rerun saved studies in Claude.",
   "author": {
     "name": "Epoch"
   },
   "homepage": "https://www.epoch.trade/products/agents",
+  "icon": "./.claude-plugin/icon.png",
+  "keywords": [
+    "market research",
+    "financial data",
+    "economic data",
+    "portfolio analysis",
+    "backtesting",
+    "quantitative finance"
+  ],
   "privacyPolicyUrl": "https://www.epoch.trade/privacy-policy",
   "termsOfServiceUrl": "https://www.epoch.trade/terms-conditions",
   "repository": "https://github.com/EPOCHDevs/EpochAgentPlugin"
