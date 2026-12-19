@@ -1,4 +1,4 @@
-# Epoch
+# Epoch (Beta)
 
 Find financial and economic datasets, research markets, and rerun saved studies in Claude. Open your saved Epoch answers to inspect result tables and supporting sources. Connect with your Epoch account to get started.
 
