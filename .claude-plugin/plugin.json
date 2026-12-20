@@ -1,8 +1,8 @@
 {
   "name": "epoch",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "displayName": "Epoch",
-  "description": "Beta. Research markets, find financial data, and rerun saved studies in Claude.",
+  "description": "Beta. Ask market questions in plain English. Run studies on market data, inspect saved results, and rerun studies.",
   "author": {
     "name": "Epoch"
   },
