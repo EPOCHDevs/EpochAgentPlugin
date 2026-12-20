@@ -1,7 +1,7 @@
 {
   "name": "epoch",
-  "version": "0.1.3",
-  "displayName": "Epoch (Beta)",
+  "version": "0.1.4",
+  "displayName": "Epoch",
   "description": "Beta. Research markets, find financial data, and rerun saved studies in Claude.",
   "author": {
     "name": "Epoch"
